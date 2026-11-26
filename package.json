@@ -1,0 +1,10 @@
+{
+  "name": "tool-selection-scorecard",
+  "version": "0.1.0",
+  "description": "Weighted scorecard CLI for choosing between GTM tools or APIs: you score each tool 0-5 per criterion, it ranks them and shows what drove the result",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "tool-selection-scorecard": "bin/tool-selection-scorecard.js" },
+  "scripts": { "test": "node --test test/" },
+  "engines": { "node": ">=18" }
+}

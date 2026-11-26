@@ -1,0 +1,4 @@
+tool,price,plan_fit,rate_limits,mcp_support,auth_fit
+Example Tool A,4,3,5,5,4
+Example Tool B,5,4,3,0,4
+"Example Tool C, Inc.",2,5,4,5,5
