@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tool-selection-scorecard | OneGTMLab</title>
+<meta name="description" content="Weighted scorecard CLI for choosing between GTM tools or APIs: score each 0-5 per criterion, set weights, get a ranking and the biggest contributor (Node.js, no dependencies).">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">tool-selection-scorecard</h1>
+<p dir="auto">A zero-dependency Node.js command-line tool for choosing between GTM tools or APIs with a <strong>weighted scorecard</strong>.<br>
+You score each tool from 0 to 5 on the criteria you care about (the defaults below mirror what the OneGTMLab comparison pages use: price, plans, limits, MCP and auth),<br>
+set how much each criterion matters, and it ranks the tools and shows which criterion drove each result. The scores are your judgement from the vendors' own pages; the tool only does the arithmetic, consistently.</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">node bin/tool-selection-scorecard.js examples/scores.csv
+node bin/tool-selection-scorecard.js examples/scores.csv --weights price=3,mcp_support=3
+node bin/tool-selection-scorecard.js examples/scores.csv --json</pre></div>
+<p dir="auto">Node 18 or newer, no <code class="notranslate">npm install</code>.</p>
+<h2 dir="auto">Input</h2>
+<p dir="auto">First column the tool name, then one column per criterion with a number from 0 to 5 (quote a name that contains a comma):</p>
+<div class="highlight highlight-source-csv" dir="auto"><pre class="notranslate"><span class="pl-en">tool</span><span class="pl-k">,</span><span class="pl-en">price</span><span class="pl-k">,</span><span class="pl-en">plan_fit</span><span class="pl-k">,</span><span class="pl-en">rate_limits</span><span class="pl-k">,</span><span class="pl-en">mcp_support</span><span class="pl-k">,</span><span class="pl-en">auth_fit</span>
+<span class="pl-s">Example Tool A</span><span class="pl-k">,</span><span class="pl-s">4</span><span class="pl-k">,</span><span class="pl-s">3</span><span class="pl-k">,</span><span class="pl-s">5</span><span class="pl-k">,</span><span class="pl-s">5</span><span class="pl-k">,</span><span class="pl-s">4</span>
+<span class="pl-s">Example Tool B</span><span class="pl-k">,</span><span class="pl-s">5</span><span class="pl-k">,</span><span class="pl-s">4</span><span class="pl-k">,</span><span class="pl-s">3</span><span class="pl-k">,</span><span class="pl-s">0</span><span class="pl-k">,</span><span class="pl-s">4</span>
+<span class="pl-s"><span class="pl-pds">"</span>Example Tool C, Inc.<span class="pl-pds">"</span></span><span class="pl-k">,</span><span class="pl-s">2</span><span class="pl-k">,</span><span class="pl-s">5</span><span class="pl-k">,</span><span class="pl-s">4</span><span class="pl-k">,</span><span class="pl-s">5</span><span class="pl-k">,</span><span class="pl-s">5</span></pre></div>
+<p dir="auto">Criterion names are whatever your header says; unweighted criteria count 1, and <code class="notranslate">--weights name=0</code> switches one off. The tools above are fictional.</p>
+<h2 dir="auto">Example (live run, 27 Nov 2026)</h2>
+<pre class="notranslate"><code class="notranslate">$ node bin/tool-selection-scorecard.js examples/scores.csv
+weights: price=1  plan_fit=1  rate_limits=1  mcp_support=1  auth_fit=1
+rank  score  tool                 biggest contributor
+   1   84.0  Example Tool A       rate_limits
+   1   84.0  Example Tool C, Inc. plan_fit
+   3   64.0  Example Tool B       price
+
+$ node bin/tool-selection-scorecard.js examples/scores.csv --weights price=3,mcp_support=3
+   1   86.7  Example Tool A       mcp_support
+   2   77.8  Example Tool C, Inc. mcp_support
+   3   57.8  Example Tool B       price
+</code></pre>
+<p dir="auto">The score is <code class="notranslate">100 * sum(points * weight) / (5 * sum(weights))</code>. Tools with the same score share a rank. Changing the weights changes the order, which is the point:<br>
+a scorecard shows what you assumed, so argue about the weights rather than the winner.</p>
+<h2 dir="auto">Where the facts come from</h2>
+<p dir="auto">The OneGTMLab directory puts two tools side by side on price, plans, limits, MCP and auth, with each figure taken from the vendor's own page:<br>
+<a href="https://www.onegtmlab.dev/tool-directory/compare">GTM tool and API comparisons</a>. Read the two tools you are choosing between there, then score them here.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">npm <span class="pl-c1">test</span></pre></div>
+<h2 dir="auto">Licence</h2>
+<p dir="auto">MIT. Made by <a href="https://www.onegtmlab.dev">OneGTMLab</a>, GTM engineering for B2B teams.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/tool-selection-scorecard">github.com/jaizendra-netizen/tool-selection-scorecard</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>

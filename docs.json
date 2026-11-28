@@ -1,0 +1,10 @@
+{
+  "name": "tool-selection-scorecard",
+  "description": "Weighted scorecard CLI for choosing between GTM tools or APIs: score each 0-5 per criterion, set weights, get a ranking and the biggest contributor (Node.js, no dependencies).",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
